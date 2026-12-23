@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="ZUPE BOT — premium Discord server companion by D4KUZ.">
+  <title>ZUPE BOT | Premium Discord Bot</title>
+  <style>
+    :root{--bg:#080808;--panel:#111;--panel2:#171717;--red:#ff2638;--red2:#b90018;--text:#f5f5f5;--muted:#a6a6a6;--line:#292929}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    body:before{content:"Z";position:fixed;z-index:-1;right:-5vw;top:7vh;font-size:65vw;line-height:.8;font-weight:1000;color:rgba(255,38,56,.035);pointer-events:none}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.86);backdrop-filter:blur(16px);border-bottom:1px solid #202020}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}
+    .logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#ff5360,#a80017);display:grid;place-items:center;font-size:23px;font-weight:1000;box-shadow:0 0 25px #ff263844}
+    .links{display:flex;gap:25px;color:#c8c8c8;font-size:14px}
+    .links a:hover{color:var(--red)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14px;transition:.2s}
+    .nav-cta,.btn-primary{background:var(--red);color:white;box-shadow:0 8px 28px #ff263833}
+    .nav-cta:hover,.btn-primary:hover{background:#e31328;transform:translateY(-2px)}
+    .btn-secondary{border:1px solid #414141;background:#141414}
+    .btn-secondary:hover{border-color:var(--red);transform:translateY(-2px)}
+    .hero{padding:105px 0 85px;text-align:center;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #482027;background:#1b0d10;color:#ff7a85;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1.3px}
+    .pulse{width:8px;height:8px;background:#19e58a;border-radius:50%;box-shadow:0 0 12px #19e58a}
+    h1{font-size:clamp(52px,10vw,104px);line-height:.98;letter-spacing:-5px;margin:25px 0 18px;font-weight:1000}
+    h1 span{color:var(--red);text-shadow:0 0 40px #ff26383b}
+    .hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.7}
+    .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .status-pill{margin:35px auto 0;display:inline-flex;align-items:center;gap:10px;background:#111;border:1px solid var(--line);border-radius:12px;padding:12px 17px;color:#ddd;font-size:13px}
+    #status-dot{width:9px;height:9px;background:#777;border-radius:50%}
+    #bot-status{font-weight:900;letter-spacing:1px}
+    section{padding:70px 0}
+    .section-head{text-align:center;margin-bottom:35px}
+    .section-head small{color:var(--red);font-weight:900;letter-spacing:2px}
+    .section-head h2{font-size:clamp(30px,5vw,45px);margin:10px 0}
+    .section-head p{color:var(--muted);line-height:1.6}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid var(--line);border-radius:17px;padding:24px;min-height:170px;transition:.2s}
+    .card:hover{border-color:#8d1a29;transform:translateY(-4px)}
+    .card .ico{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:#2a1015;color:#ff6572;font-size:21px;margin-bottom:17px}
+    .card h3{font-size:18px;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:14px;line-height:1.6}
+    .commands{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:800px;margin:auto}
+    .cmd{display:flex;justify-content:space-between;gap:12px;background:#111;border:1px solid var(--line);padding:15px 17px;border-radius:11px}
+    .cmd code{color:#ff6875;font-weight:800}
+    .cmd span{font-size:13px;color:var(--muted);text-align:right}
+    .cta{background:linear-gradient(120deg,#26090e,#12090b 60%,#111);border:1px solid #57202a;border-radius:22px;padding:42px;text-align:center}
+    .cta h2{font-size:clamp(27px,5vw,40px);margin-bottom:10px}
+    .cta p{color:var(--muted);margin-bottom:23px}
+    footer{border-top:1px solid #222;padding:27px 0;color:#858585;font-size:13px}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .foot strong{color:#eee}
+    @media(max-width:760px){.links{display:none}.hero{padding:80px 0 60px}h1{letter-spacing:-3px}.grid{grid-template-columns:1fr 1fr}.commands{grid-template-columns:1fr}.cta{padding:30px 20px}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.nav-cta{padding:10px 12px}.hero p{font-size:15px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><span class="logo">Z</span><span>ZUPE BOT</span></a>
+      <div class="links"><a href="#features">Features</a><a href="#commands">Commands</a><a href="#status">Status</a></div>
+      <a class="nav-cta" href="https://discord.com/oauth2/authorize?client_id=1576031856057524364&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener">＋ Add Bot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow"><span class="pulse"></span> NEXT-LEVEL DISCORD EXPERIENCE</div>
+    <h1>MEET <span>ZUPE</span><br>BOT.</h1>
+    <p>Your all-in-one Discord companion. Powerful server tools, helpful utilities and a clean experience — built to make managing your community easier.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1576031856057524364&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener">Add to Discord ↗</a>
+      <a class="btn btn-secondary" href="#features">Explore Features ↓</a>
+    </div>
+    <div class="status-pill" id="status"><span id="status-dot"></span><span>BOT STATUS:</span><span id="bot-status">CHECKING</span></div>
+  </section>
+
+  <section id="features" class="wrap">
+    <div class="section-head"><small>WHAT ZUPE CAN DO</small><h2>Powerful Features</h2><p>Everything your community needs, in one bot.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">🛡️</div><h3>Moderation</h3><p>Useful moderation tools to help keep your server organised and safe.</p></article>
+      <article class="card"><div class="ico">🎫</div><h3>Ticket System</h3><p>Give members a simple way to contact your staff team.</p></article>
+      <article class="card"><div class="ico">👋</div><h3>Welcome & Goodbye</h3><p>Welcome new members and customise your community experience.</p></article>
+      <article class="card"><div class="ico">⚙️</div><h3>Server Utilities</h3><p>Helpful commands and tools for everyday server management.</p></article>
+      <article class="card"><div class="ico">🎉</div><h3>Giveaways</h3><p>Run community events and keep members engaged.</p></article>
+      <article class="card"><div class="ico">📊</div><h3>Logs & Status</h3><p>Keep track of server activity and check the bot's availability.</p></article>
+    </div>
+  </section>
+
+  <section id="commands" class="wrap">
+    <div class="section-head"><small>QUICK START</small><h2>Popular Commands</h2><p>Prefix: <b style="color:#ff6875">&gt;</b> — command availability depends on your bot setup.</p></div>
+    <div class="commands">
+      <div class="cmd"><code>&gt;help</code><span>View command help</span></div>
+      <div class="cmd"><code>&gt;ping</code><span>Check bot response</span></div>
+      <div class="cmd"><code>&gt;ticket</code><span>Open support panel</span></div>
+      <div class="cmd"><code>&gt;userinfo</code><span>View member information</span></div>
+      <div class="cmd"><code>&gt;serverinfo</code><span>View server information</span></div>
+      <div class="cmd"><code>&gt;invite</code><span>Get bot invite details</span></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2>Ready to upgrade your server?</h2>
+      <p>Invite ZUPE BOT and explore its features.</p>
+      <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1576031856057524364&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener">Add ZUPE BOT ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span>© <span id="year"></span> <strong>ZUPE BOT</strong>. All rights reserved.</span><span>Developed with care by <strong>D4KUZ</strong> · Prefix: <strong>&gt;</strong></span></div></footer>
+
+<script>
+  // Paste your bot host's public status endpoint here, e.g. https://your-app.example.com/status
+  const STATUS_API = "";
+  const statusText = document.getElementById("bot-status");
+  const statusDot = document.getElementById("status-dot");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  async function refreshStatus() {
+    if (!STATUS_API) {
+      statusText.textContent = "NOT CONFIGURED";
+      statusDot.style.background = "#ffad33";
+      statusDot.style.boxShadow = "0 0 12px #ffad3380";
+      return;
+    }
+    try {
+      const response = await fetch(STATUS_API, {cache:"no-store"});
+      if (!response.ok) throw new Error("Status request failed");
+      const data = await response.json();
+      const online = data.online === true;
+      statusText.textContent = online ? "ONLINE" : "OFFLINE";
+      statusDot.style.background = online ? "#19e58a" : "#ff2638";
+      statusDot.style.boxShadow = online ? "0 0 12px #19e58a" : "0 0 12px #ff2638";
+    } catch (error) {
+      statusText.textContent = "UNAVAILABLE";
+      statusDot.style.background = "#ff2638";
+      statusDot.style.boxShadow = "0 0 12px #ff2638";
+    }
+  }
+  refreshStatus();
+  setInterval(refreshStatus, 15000);
+</script>
+</body>
+</html>
